@@ -1,0 +1,22 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Environment secrets
+backend/.env
+frontend/.env
+
+# Frontend build artifacts
+frontend/dist/
+frontend/.cache/
+
+# OS/macOS
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Coverage
+coverage/
