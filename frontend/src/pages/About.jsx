@@ -7,7 +7,7 @@ export default function About() {
           ISHTARI E started as a passion project between Charbel Assaad and Jad Bacha as a project requested by Dr.Maroun, driven by a shared love for technology, craftsmanship, and community. What began as countless late nights tinkering with gadgets and curating the best tech for friends grew into a vision: a welcoming space where anyone could discover, learn, and fall in love with modern technology.
         </p>
         <p style={{marginBottom:12}}>
-          Our journey kicked off in Batroun, where we opened our very first shop — a cozy corner filled with reliable devices and friendly advice. As the community grew, we expanded to Kaslik, right next to USEK, to be close to students, creators, and professionals who rely on the right tools every day. Today, ISHTARI E is more than a store: it’s a hub for honest guidance, quality products, and a simple, enjoyable shopping experience.
+          Our journey kicked off in Batroun, where we opened our very first shop, a cozy corner filled with reliable devices and friendly advice. As the community grew, we expanded to Kaslik, right next to USEK, to be close to students, creators, and professionals who rely on the right tools every day. Today, ISHTARI E is more than a store: it’s a hub for honest guidance, quality products, and a simple, enjoyable shopping experience.
         </p>
         <p style={{marginBottom:12}}>
           Whether you’re upgrading your workflow, gaming setup, or your everyday essentials, we’re here to help you choose confidently and use your tech to its fullest.

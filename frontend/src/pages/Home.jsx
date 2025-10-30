@@ -1,24 +1,123 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 
+// Helper function to get category icons
+const getCategoryIcon = (category) => {
+  const icons = {
+    'Smartphones': '📱',
+    'Laptops': '💻',
+    'Audio': '🎧',
+    'Wearables': '⌚',
+    'Tablets': '📱',
+    'Gaming': '🎮'
+  }
+  return icons[category] || '🔍' // Default icon if category not found
+}
+
 export default function Home() {
   const [featuredProducts, setFeaturedProducts] = useState([])
   const [stats, setStats] = useState({ totalProducts: 0, categories: 0, inStock: 0 })
+  const [categoryStats, setCategoryStats] = useState([])
+  const [products, setProducts] = useState([])
+  const [editingCategory, setEditingCategory] = useState(null)
+  const [iconOverrides, setIconOverrides] = useState({})
+  const [showEditModal, setShowEditModal] = useState(false)
 
-  useEffect(() => {
-    // Fetch featured products and stats
+  const fetchProducts = () => {
     fetch('http://localhost:4000/products')
       .then(res => res.json())
       .then(data => {
+        setProducts(data)
         const featured = data.filter(product => product.featured).slice(0, 3)
         setFeaturedProducts(featured)
         
         const categories = [...new Set(data.map(p => p.category))].length
         const inStock = data.filter(p => p.inStock).length
         setStats({ totalProducts: data.length, categories, inStock })
+        
+        // Calculate category counts
+        const categoryMap = data.reduce((acc, product) => {
+          if (!acc[product.category]) {
+            acc[product.category] = {
+              name: product.category,
+              count: 0,
+              icon: iconOverrides[product.category] || getCategoryIcon(product.category)
+            }
+          }
+          acc[product.category].count += 1
+          return acc
+        }, {})
+        
+        setCategoryStats(Object.values(categoryMap))
       })
       .catch(err => console.error('Error fetching data:', err))
+  }
+
+  useEffect(() => {
+    fetchProducts()
   }, [])
+  
+  // Handler for editing a category
+  const handleEditCategory = (category) => {
+    setEditingCategory({ name: category.name, icon: category.icon, originalName: category.name })
+    setShowEditModal(true)
+  }
+  
+  // Handler for updating a category
+  const handleUpdateCategory = (e) => {
+    e.preventDefault()
+    
+    // Find all products with the old category name
+    const productsToUpdate = products.filter(p => p.category === editingCategory.originalName)
+    
+    // Update each product with the new category name
+    const updatePromises = productsToUpdate.map(product => {
+      return fetch(`http://localhost:4000/products/${product.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...product,
+          category: editingCategory.name
+        })
+      })
+    })
+    
+    Promise.all(updatePromises)
+      .then(() => {
+        setIconOverrides(prev => {
+          const next = { ...prev }
+          delete next[editingCategory.originalName]
+          next[editingCategory.name] = editingCategory.icon
+          return next
+        })
+        setShowEditModal(false)
+        fetchProducts() // Refresh data
+      })
+      .catch(err => console.error('Error updating products:', err))
+  }
+  
+  // Handler for deleting a category
+  const handleDeleteCategory = (categoryName) => {
+    if (window.confirm(`Are you sure you want to delete the ${categoryName} category? This will delete all products in this category.`)) {
+      // Find all products in this category
+      const productsToDelete = products.filter(p => p.category === categoryName)
+      
+      // Delete each product
+      const deletePromises = productsToDelete.map(product => {
+        return fetch(`http://localhost:4000/products/${product.id}`, {
+          method: 'DELETE'
+        })
+      })
+      
+      Promise.all(deletePromises)
+        .then(() => {
+          fetchProducts() // Refresh data
+        })
+        .catch(err => console.error('Error deleting products:', err))
+    }
+  }
 
   return (
     <div className="container">
@@ -74,14 +173,16 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-3 gap-6">
             {featuredProducts.map(product => (
-              <Link key={product.id} to={`/products/${product.id}`} className="product-card">
-                <img 
-                  src={product.image} 
-                  alt={product.name}
-                  className="product-image"
-                />
+              <div key={product.id} className="product-card">
+                <Link to={`/products/${product.id}`} className="block">
+                  <img 
+                    src={product.image} 
+                    alt={product.name}
+                    className="product-image"
+                  />
+                </Link>
                 <div className="product-content">
-                  <h3 className="product-title">{product.name}</h3>
+                  <Link to={`/products/${product.id}`} className="product-title">{product.name}</Link>
                   <div className="product-price">${product.price}</div>
                   <p className="product-description">
                     {product.description.substring(0, 100)}...
@@ -99,7 +200,7 @@ export default function Home() {
                     </span>
                   </div>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </section>
@@ -111,25 +212,94 @@ export default function Home() {
           <h2 className="text-2xl font-bold mb-2">Shop by Category</h2>
           <p className="text-secondary">Find exactly what you're looking for</p>
         </div>
-        <div className="grid grid-cols-4 gap-4">
-          {[
-            { name: 'Smartphones', icon: '📱', count: '3 products' },
-            { name: 'Laptops', icon: '💻', count: '2 products' },
-            { name: 'Audio', icon: '🎧', count: '2 products' },
-            { name: 'Wearables', icon: '⌚', count: '1 product' }
-          ].map(category => (
-            <Link 
-              key={category.name} 
-              to={`/products?category=${category.name}`}
-              className="card text-center"
-            >
-              <div className="text-3xl mb-2">{category.icon}</div>
-              <h3 className="font-semibold mb-1">{category.name}</h3>
-              <p className="text-sm text-secondary">{category.count}</p>
-            </Link>
+        <div className="grid">
+          {categoryStats.map(category => (
+            <div key={category.name} className="card">
+              <div style={{ display: 'grid', gridTemplateColumns: '36px 1fr auto', alignItems: 'center', gap: '12px' }}>
+                <div style={{ fontSize: '28px' }}>{category.icon}</div>
+                <div>
+                  <Link to={`/products?category=${category.name}`} className="font-semibold">
+                    {category.name}
+                  </Link>
+                  <p className="text-sm text-secondary" style={{ marginTop: 4 }}>
+                    {category.count} {category.count === 1 ? 'product' : 'products'}
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleEditCategory(category);
+                    }}
+                    className="btn btn-ghost btn-sm"
+                    title="Edit category"
+                  >
+                    Edit
+                  </button>
+                  <button 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleDeleteCategory(category.name);
+                    }}
+                    className="btn btn-danger btn-sm"
+                    title="Delete category"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
       </section>
+      
+      {/* Edit Category Modal */}
+      {showEditModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="card" style={{ width: 420 }}>
+            <h3 className="text-xl font-bold mb-4">Edit Category</h3>
+            {editingCategory && (
+              <form onSubmit={handleUpdateCategory}>
+                <div className="mb-4">
+                  <label className="label">Category Name</label>
+                  <input 
+                    type="text" 
+                    className="input"
+                    value={editingCategory.name}
+                    onChange={(e) => setEditingCategory({ ...editingCategory, name: e.target.value })}
+                    required
+                  />
+                </div>
+                <div className="mb-4">
+                  <label className="label">Icon</label>
+                  <input 
+                    type="text" 
+                    className="input"
+                    value={editingCategory.icon}
+                    onChange={(e) => setEditingCategory({ ...editingCategory, icon: e.target.value })}
+                    required
+                  />
+                </div>
+                <div className="flex justify-end gap-2">
+                  <button 
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => setShowEditModal(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button 
+                    type="submit"
+                    className="btn btn-primary"
+                  >
+                    Save Changes
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -29,7 +29,7 @@ export const products = [
   category: 'Smartphones', 
   tags: ['flagship', 'iOS', 'premium'], 
   createdAt: new Date().toISOString(),
-  image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400',
+  image: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-pro-finish-select-202509-6-9inch-cosmicorange?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUNzdzNKR0FJbmhKWm5YamRHb05tUzkyK3hWak1ybHhtWDkwUXVINFc0RnVrUzFnTVVSUnNLVnZUWUMxNTBGaGhsQTdPYWVGbmdIenAvNE9qYmZVYVFDb1F2RTNvUEVHRkpGaGtOSVFHak5NTEhXRE11VU1QNVo2eDJsWlpuWHQyaWthYXpzcEpXMExJLy9GTE9wWkNn&traceId=1',
   description: 'The most advanced iPhone ever with titanium design, A17 Pro chip, and revolutionary camera system.',
   specifications: {
     display: '6.7" Super Retina XDR',
@@ -52,7 +52,7 @@ export const products = [
   category: 'Laptops', 
   tags: ['professional', 'M3', 'creative'], 
   createdAt: new Date().toISOString(),
-  image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400',
+  image: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mbp14-spaceblack-select-202410?wid=904&hei=840&fmt=jpeg&qlt=90&.v=YnlWZDdpMFo0bUpJZnBpZjhKM2M3VGhTSEZFNjlmT2xUUDNBTjljV1BxWVk4UDMvOWNCVUEyZk1VN2FtQlpZWXZvdUZlR0V0VUdJSjBWaDVNVG95Yk15Y0c3T3Y4UWZwZExHUFdTUC9lN28',
   description: 'Supercharged by M3 Pro or M3 Max chip for relentless performance in pro workflows.',
   specifications: {
     display: '14.2" Liquid Retina XDR',
@@ -75,7 +75,7 @@ export const products = [
   category: 'Smartphones', 
   tags: ['android', 'S-Pen', 'camera'], 
   createdAt: new Date().toISOString(),
-  image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400',
+  image: 'https://m.media-amazon.com/images/I/71WcjsOVOmL._AC_SX679_.jpg',
   description: 'Ultimate productivity powerhouse with built-in S Pen and advanced AI features.',
   specifications: {
     display: '6.8" Dynamic AMOLED 2X',
@@ -98,7 +98,7 @@ export const products = [
   category: 'Audio', 
   tags: ['wireless', 'noise-cancelling', 'premium'], 
   createdAt: new Date().toISOString(),
-  image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400',
+  image: 'https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SX342_SY445_QL70_ML2_.jpg',
   description: 'Adaptive Audio with personalized Spatial Audio and next-level Active Noise Cancellation.',
   specifications: {
     driver: 'Custom high-excursion Apple driver',
@@ -115,13 +115,13 @@ export const products = [
 },
 { 
   id: 5, 
-  name: 'Dell XPS 13 Plus', 
+  name: 'Dell XPS 13 ', 
   price: 1399.99, 
   inStock: true, 
   category: 'Laptops', 
   tags: ['ultrabook', 'windows', 'portable'], 
   createdAt: new Date().toISOString(),
-  image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400',
+  image: 'https://m.media-amazon.com/images/I/81VRxCD5YAL._AC_SX300_SY300_QL70_ML2_.jpg',
   description: 'Premium ultrabook with stunning 13.4" display and cutting-edge performance.',
   specifications: {
     display: '13.4" OLED InfinityEdge',
@@ -144,7 +144,7 @@ export const products = [
   category: 'Tablets',
   tags: ['creative', 'M2', 'professional'],
   createdAt: new Date().toISOString(),
-  image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400',
+  image: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-pro-model-select-gallery-1-202405?wid=5120&hei=2880&fmt=webp&qlt=90&.v=cXN0QTVTNDBtbGIzcy91THBPRThnNE5sSFgwakNWNmlhZ2d5NGpHdllWY09WV3R2ZHdZMXRzTjZIcWdMTlg4eUJQYkhSV3V1dC9oa0s5K3lqMGtUaFYrNkhvSzBtcy9ubWtTZUpaU0lsQ2R1Yy9kL1dQa3EzdWh4Nzk1ZnZTYWY&traceId=1',
   description: 'The ultimate iPad experience with M2 chip and Liquid Retina XDR display.',
   specifications: {
     display: '12.9" Liquid Retina XDR',
@@ -167,7 +167,7 @@ export const products = [
   category: 'Audio',
   tags: ['headphones', 'noise-cancelling', 'premium'],
   createdAt: new Date().toISOString(),
-  image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400',
+  image: 'https://m.media-amazon.com/images/I/51aXvjzcukL._AC_SX679_.jpg',
   description: 'Industry-leading noise cancellation with exceptional sound quality and 30-hour battery life.',
   specifications: {
     driver: '30mm driver unit',
@@ -190,7 +190,7 @@ export const products = [
   category: 'Gaming',
   tags: ['console', 'portable', 'family'],
   createdAt: new Date().toISOString(),
-  image: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400',
+  image: 'https://m.media-amazon.com/images/I/416Nnly5XXL._SX342_SY445_QL70_ML2_.jpg',
   description: 'Enhanced Nintendo Switch with vibrant 7-inch OLED screen and improved audio.',
   specifications: {
     display: '7" OLED Multi-touch',
@@ -213,7 +213,7 @@ export const products = [
   category: 'Wearables',
   tags: ['smartwatch', 'fitness', 'health'],
   createdAt: new Date().toISOString(),
-  image: 'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400',
+  image: 'https://m.media-amazon.com/images/I/61QHnr7DrQL._AC_SY879_.jpg',
   description: 'Most advanced Apple Watch with S9 chip, Double Tap gesture, and comprehensive health tracking.',
   specifications: {
     display: '45mm Always-On Retina',
@@ -230,17 +230,17 @@ export const products = [
 },
 {
   id: 10,
-  name: 'Google Pixel 8 Pro',
+  name: 'Iphone 14',
   price: 999.99,
   inStock: true,
   category: 'Smartphones',
-  tags: ['android', 'AI', 'photography'],
+  tags: ['Iphone', 'AI', 'photography'],
   createdAt: new Date().toISOString(),
-  image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400',
-  description: 'AI-powered smartphone with Magic Eraser, Best Take, and 7 years of security updates.',
+  image: 'https://m.media-amazon.com/images/I/61OlWK4WQbL._AC_SY879_.jpg',
+  description: 'Iphones not so newest innovation, Best Take, and 7 years of security updates.',
   specifications: {
     display: '6.7" LTPO OLED',
-    processor: 'Google Tensor G3',
+    processor: 'A14 chip',
     storage: '128GB',
     camera: '50MP Main + 48MP Ultra Wide + 48MP Telephoto',
     battery: '5050mAh'

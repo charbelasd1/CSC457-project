@@ -1,9 +1,9 @@
 import cors from 'cors';
+import dotenv from 'dotenv';
 import express from 'express';
 import morgan from 'morgan';
-import productsRouter from './routes/products.js';
 import contactRouter from './routes/contact.js';
-import dotenv from 'dotenv';
+import productsRouter from './routes/products.js';
 
 dotenv.config();
 
@@ -18,11 +18,11 @@ app.use(morgan('dev'));
 // Health check
 app.get('/', (req, res) => {
 res.json({
-name: 'TechHub - Modern Gadgets Store API',
+name: 'ISHTARI-E - Modern Gadgets Store ',
 status: 'OK',
 version: '2.0.0',
 docs: '/products',
-description: 'Advanced tech gadgets store with rich product information'
+description: 'A Store Thats serves Hapiness'
 });
 });
 
