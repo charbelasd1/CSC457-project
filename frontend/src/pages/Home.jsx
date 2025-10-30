@@ -1,8 +1,11 @@
+// Import Link for navigation between routes
 import { Link } from 'react-router-dom'
+// Import React hooks for state and side effects
 import { useEffect, useState } from 'react'
 
-// Helper function to get category icons
+// Helper function to map product categories to emoji icons
 const getCategoryIcon = (category) => {
+  // Map of category names to their corresponding emoji icons
   const icons = {
     'Smartphones': '📱',
     'Laptops': '💻',
@@ -14,28 +17,40 @@ const getCategoryIcon = (category) => {
   return icons[category] || '🔍' // Default icon if category not found
 }
 
+// Home page component - Main landing page of the application
 export default function Home() {
+  // State for featured products to display in the hero section
   const [featuredProducts, setFeaturedProducts] = useState([])
+  // State for overall product statistics
   const [stats, setStats] = useState({ totalProducts: 0, categories: 0, inStock: 0 })
+  // State for category-specific statistics
   const [categoryStats, setCategoryStats] = useState([])
+  // State for all products data
   const [products, setProducts] = useState([])
+  // State for tracking category being edited
   const [editingCategory, setEditingCategory] = useState(null)
+  // State for custom category icon overrides
   const [iconOverrides, setIconOverrides] = useState({})
+  // State for edit modal visibility
   const [showEditModal, setShowEditModal] = useState(false)
 
+  // Function to fetch products from the API
   const fetchProducts = () => {
     fetch('http://localhost:4000/products')
       .then(res => res.json())
       .then(data => {
+        // Store all products
         setProducts(data)
+        // Filter featured products for hero section
         const featured = data.filter(product => product.featured).slice(0, 3)
         setFeaturedProducts(featured)
         
+        // Calculate overall statistics
         const categories = [...new Set(data.map(p => p.category))].length
         const inStock = data.filter(p => p.inStock).length
         setStats({ totalProducts: data.length, categories, inStock })
         
-        // Calculate category counts
+        // Calculate category-specific statistics
         const categoryMap = data.reduce((acc, product) => {
           if (!acc[product.category]) {
             acc[product.category] = {
@@ -48,29 +63,33 @@ export default function Home() {
           return acc
         }, {})
         
+        // Update category stats state with calculated values
         setCategoryStats(Object.values(categoryMap))
       })
       .catch(err => console.error('Error fetching data:', err))
   }
 
+  // Fetch products when component mounts
   useEffect(() => {
     fetchProducts()
   }, [])
   
-  // Handler for editing a category
+  // Handler for initiating category edit - opens modal with category data
   const handleEditCategory = (category) => {
+    // Set editing state with current values and original name for reference
     setEditingCategory({ name: category.name, icon: category.icon, originalName: category.name })
+    // Show the edit modal
     setShowEditModal(true)
   }
   
-  // Handler for updating a category
+  // Handler for submitting category updates
   const handleUpdateCategory = (e) => {
     e.preventDefault()
     
-    // Find all products with the old category name
+    // Find all products with the old category name that need updating
     const productsToUpdate = products.filter(p => p.category === editingCategory.originalName)
     
-    // Update each product with the new category name
+    // Create array of promises to update each affected product
     const updatePromises = productsToUpdate.map(product => {
       return fetch(`http://localhost:4000/products/${product.id}`, {
         method: 'PUT',
@@ -79,21 +98,23 @@ export default function Home() {
         },
         body: JSON.stringify({
           ...product,
-          category: editingCategory.name
+          category: editingCategory.name // Update with new category name
         })
       })
     })
     
+    // Wait for all updates to complete
     Promise.all(updatePromises)
       .then(() => {
+        // Update icon overrides map with new category name
         setIconOverrides(prev => {
           const next = { ...prev }
-          delete next[editingCategory.originalName]
-          next[editingCategory.name] = editingCategory.icon
+          delete next[editingCategory.originalName] // Remove old category
+          next[editingCategory.name] = editingCategory.icon // Add new category
           return next
         })
-        setShowEditModal(false)
-        fetchProducts() // Refresh data
+        setShowEditModal(false) // Close modal
+        fetchProducts() // Refresh data to show updates
       })
       .catch(err => console.error('Error updating products:', err))
   }

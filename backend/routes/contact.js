@@ -1,55 +1,55 @@
-import { Router } from 'express'
-import nodemailer from 'nodemailer'
+import { Router } from 'express' // Import Router class from Express to create route handlers
+import nodemailer from 'nodemailer' // Import nodemailer library for sending emails
 
-const router = Router()
+const router = Router() // Create a new router instance to define API endpoints
 
-router.post('/', async (req, res) => {
-  const { name, email, message, subject } = req.body || {}
+router.post('/', async (req, res) => { // Define POST endpoint for contact form submissions
+  const { name, email, message, subject } = req.body || {} // Extract form data from request body with fallback to empty object
 
-  if (!name || !email || !message) {
-    return res.status(400).json({ error: 'name, email, and message are required' })
+  if (!name || !email || !message) { // Check if required fields are present
+    return res.status(400).json({ error: 'name, email, and message are required' }) // Return error if any required field is missing
   }
 
-  try {
-    const {
-      SMTP_HOST,
-      SMTP_PORT,
-      SMTP_USER,
-      SMTP_PASS,
-      MAIL_TO: ENV_MAIL_TO,
-      MAIL_FROM,
-      USE_ETHEREAL,
-      RESEND_API_KEY
+  try { // Begin try/catch block to handle potential errors
+    const { // Extract email configuration from environment variables
+      SMTP_HOST, // SMTP server hostname
+      SMTP_PORT, // SMTP server port
+      SMTP_USER, // SMTP username for authentication
+      SMTP_PASS, // SMTP password for authentication
+      MAIL_TO: ENV_MAIL_TO, // Destination email address from environment
+      MAIL_FROM, // Sender email address
+      USE_ETHEREAL, // Flag to use Ethereal test email service
+      RESEND_API_KEY // API key for Resend email service
     } = process.env
 
-    const MAIL_TO = ENV_MAIL_TO || 'charbel.assaad@net.usek.edu.lb'
+    const MAIL_TO = ENV_MAIL_TO || 'charbel.assaad@net.usek.edu.lb' // Use environment variable or fallback to default email
 
-    // Compose message content once
-    const subjectLine = subject || `New contact from ${name}`
-    const textBody = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-    const htmlBody = `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Message:</strong><br/>${message.replace(/\n/g,'<br/>')}</p>`
+    // Compose message content once - prepare both text and HTML versions
+    const subjectLine = subject || `New contact from ${name}` // Use provided subject or create default one
+    const textBody = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}` // Plain text email body
+    const htmlBody = `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Message:</strong><br/>${message.replace(/\n/g,'<br/>')}</p>` // HTML email body with formatting
 
-    // 1) Ethereal test mode for immediate verification without real SMTP
-    if (String(USE_ETHEREAL).toLowerCase() === 'true') {
-      const testAccount = await nodemailer.createTestAccount()
-      const transporter = nodemailer.createTransport({
-        host: 'smtp.ethereal.email',
-        port: 587,
-        secure: false,
-        auth: { user: testAccount.user, pass: testAccount.pass }
+    // 1) Ethereal test mode for immediate verification without real SMTP - Used for testing email functionality
+    if (String(USE_ETHEREAL).toLowerCase() === 'true') { // Check if Ethereal test mode is enabled
+      const testAccount = await nodemailer.createTestAccount() // Create a temporary test email account
+      const transporter = nodemailer.createTransport({ // Configure email transport with Ethereal settings
+        host: 'smtp.ethereal.email', // Ethereal SMTP server
+        port: 587, // Standard SMTP port
+        secure: false, // Don't use SSL for this connection
+        auth: { user: testAccount.user, pass: testAccount.pass } // Use generated credentials
       })
 
-      const info = await transporter.sendMail({
-        from: MAIL_FROM || testAccount.user,
-        to: MAIL_TO,
-        replyTo: email,
-        subject: subjectLine,
-        text: textBody,
-        html: htmlBody
+      const info = await transporter.sendMail({ // Send the email using the configured transporter
+        from: MAIL_FROM || testAccount.user, // Use configured sender or default to test account
+        to: MAIL_TO, // Send to the recipient email
+        replyTo: email, // Set reply-to as the contact form submitter
+        subject: subjectLine, // Use the prepared subject line
+        text: textBody, // Include plain text version
+        html: htmlBody // Include HTML version for modern email clients
       })
 
-      const previewUrl = nodemailer.getTestMessageUrl?.(info) || null
-      return res.json({ ok: true, mode: 'ethereal', previewUrl })
+      const previewUrl = nodemailer.getTestMessageUrl?.(info) || null // Get URL to preview the sent test email
+      return res.json({ ok: true, mode: 'ethereal', previewUrl }) // Return success response with preview URL
     }
 
     // 2) Resend API fallback — no SMTP needed, uses API key

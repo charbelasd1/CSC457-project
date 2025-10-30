@@ -1,48 +1,48 @@
-// Tech Gadgets Store - Enhanced product dataset
-// Product shape with rich information:
+// Tech Gadgets Store - Enhanced product dataset - This file contains all product data for the store
+// Product shape with rich information: - Each product has the following structure
 // {
-// id: number,
-// name: string,
-// price: number,
-// inStock: boolean,
-// category: string,
-// tags: string[],
-// createdAt: string (ISO date),
-// image: string,
-// description: string,
-// specifications: object,
-// rating: number,
-// reviewCount: number,
-// stockLevel: number,
-// brand: string,
-// featured: boolean
+// id: number, - Unique identifier for each product
+// name: string, - Product name
+// price: number, - Product price in USD
+// inStock: boolean, - Whether the product is available for purchase
+// category: string, - Product category (Smartphones, Laptops, etc.)
+// tags: string[], - Array of keywords for product filtering and search
+// createdAt: string (ISO date), - When the product was added to the database
+// image: string, - URL to product image
+// description: string, - Detailed product description
+// specifications: object, - Technical specifications as key-value pairs
+// rating: number, - Customer rating (0-5 scale)
+// reviewCount: number, - Number of customer reviews
+// stockLevel: number, - Quantity available in inventory
+// brand: string, - Product manufacturer
+// featured: boolean - Whether to highlight product on homepage
 // }
 
-let nextId = 11;
+let nextId = 11; // Counter for generating new product IDs when adding products
 
-export const products = [
+export const products = [ // Array containing all products in the store
 { 
-  id: 1, 
-  name: 'iPhone 17 Pro Max', 
-  price: 2199.99, 
-  inStock: true, 
-  category: 'Smartphones', 
-  tags: ['flagship', 'iOS', 'premium'], 
-  createdAt: new Date().toISOString(),
-  image: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-pro-finish-select-202509-6-9inch-cosmicorange?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUNzdzNKR0FJbmhKWm5YamRHb05tUzkyK3hWak1ybHhtWDkwUXVINFc0RnVrUzFnTVVSUnNLVnZUWUMxNTBGaGhsQTdPYWVGbmdIenAvNE9qYmZVYVFDb1F2RTNvUEVHRkpGaGtOSVFHak5NTEhXRE11VU1QNVo2eDJsWlpuWHQyaWthYXpzcEpXMExJLy9GTE9wWkNn&traceId=1',
-  description: 'The most advanced iPhone ever with titanium design, A17 Pro chip, and revolutionary camera system.',
-  specifications: {
-    display: '6.7" Super Retina XDR',
-    processor: 'A17 Pro',
-    storage: '256GB',
-    camera: '48MP Main + 12MP Ultra Wide + 12MP Telephoto',
-    battery: 'Up to 29 hours video playback'
+  id: 1, // Unique product identifier used for database lookups
+  name: 'iPhone 17 Pro Max', // Product name displayed to customers
+  price: 2199.99, // Price in USD with decimal precision
+  inStock: true, // Available for purchase (true = available, false = out of stock)
+  category: 'Smartphones', // Product category for filtering and navigation
+  tags: ['flagship', 'iOS', 'premium'], // Keywords for search functionality
+  createdAt: new Date().toISOString(), // Timestamp when product was added (ISO format)
+  image: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-pro-finish-select-202509-6-9inch-cosmicorange?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUNzdzNKR0FJbmhKWm5YamRHb05tUzkyK3hWak1ybHhtWDkwUXVINFc0RnVrUzFnTVVSUnNLVnZUWUMxNTBGaGhsQTdPYWVGbmdIenAvNE9qYmZVYVFDb1F2RTNvUEVHRkpGaGtOSVFHak5NTEhXRE11VU1QNVo2eDJsWlpuWHQyaWthYXpzcEpXMExJLy9GTE9wWkNn&traceId=1', // URL to product image
+  description: 'The most advanced iPhone ever with titanium design, A17 Pro chip, and revolutionary camera system.', // Detailed product description
+  specifications: { // Technical details as nested object
+    display: '6.7" Super Retina XDR', // Screen specifications
+    processor: 'A17 Pro', // CPU/chip information
+    storage: '256GB', // Storage capacity
+    camera: '48MP Main + 12MP Ultra Wide + 12MP Telephoto', // Camera details
+    battery: 'Up to 29 hours video playback' // Battery life information
   },
-  rating: 4.8,
-  reviewCount: 2847,
-  stockLevel: 15,
-  brand: 'Apple',
-  featured: true
+  rating: 4.8, // Average customer rating (0-5 scale)
+  reviewCount: 2847, // Number of customer reviews
+  stockLevel: 15, // Quantity available in inventory
+  brand: 'Apple', // Product manufacturer
+  featured: true // Highlighted on homepage (true = featured)
 },
 { 
   id: 2, 
